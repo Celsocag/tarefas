@@ -1,6 +1,8 @@
 package com.example.tarefas;
 
+import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
 
@@ -32,6 +34,10 @@ public class TarefaController {
 
     @PutMapping("/{id}")
     public Tarefa update(@PathVariable Long id, @RequestBody Tarefa tarefa){
+
+        if (!repository.existsById(id)) {
+           throw new ResponseStatusException(HttpStatus.NOT_FOUND);
+        }
         tarefa.setId(id);
         return repository.save(tarefa);
     }
